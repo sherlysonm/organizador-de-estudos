@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Estudos"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAABz0lEQVR42u3asQ0AIQwEQfdFKZROMdAAgQMCy8xpG3h+EiRizCVdC0cgOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgkNwCA7BITgEh+B41Lb04DA44IADDjjggAMOOOCAAw444IADDjjggAMOg8MvhwMOOOCAAw444IADDjjggAMOOOCAAw6Do/oB/fztcPh2OOCAAw444IDD4DA44IADDjjggAMOOOCAAw444IADDjjggAMOgwMOOOCAAw444IADDjjggAMOOLwh9YYUDjjggAMOOOCAAw63FbcVOOCAAw444IADDjjggAMOOAwOgwMOOOCAAw444IADDjjggAMOOOCAAw444DA4vCGFAw444IADDjgckG93W3FbgQMOOOCAAw44DA6DAw444IADDjjggAMOOOCAAw444IADDoPD4IADDjjggAMO7yi9IXVAvh0OOOCAAw444HBbgcPggAMOOOCAAw444IADDjjggAMOOOCAAw44DA6DAw444IADDjjggAMOOOCAwxtSb0jhgKM7DtUPDsEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITjUrgPDmfRM2W11PgAAAABJRU5ErkJggg=="><title>Organizador de estudos</title>
+<style>
+:root{--bg:#eef1f6;--grid:#dde3ee;--card:#fff;--tx:#1b2233;--mut:#5d667b;--bd:#d3d9e6;--ac:#2b4acb;--act:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--grid:#1b2030;--card:#1b2030;--tx:#e8ebf4;--mut:#9aa3ba;--bd:#2e364c;--ac:#8fa6ff;--act:#10162b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12151d;--grid:#1b2030;--card:#1b2030;--tx:#e8ebf4;--mut:#9aa3ba;--bd:#2e364c;--ac:#8fa6ff;--act:#10162b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px 14px 48px}
+h1{font:600 15px/1 system-ui,sans-serif;color:var(--mut);margin:6px 0 10px}
+h2{font:600 26px/1.2 Georgia,"Iowan Old Style",serif;margin:16px 0 12px}h2::first-letter{text-transform:uppercase}
+h3{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:600}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{flex:1 1 auto}
+button{font:inherit;cursor:pointer;border:1px solid var(--ac);background:var(--ac);color:var(--act);border-radius:8px;padding:8px 12px}
+nav button,.g,.ic,.lk{background:var(--card);color:var(--tx);border-color:var(--bd)}
+nav button.on{background:var(--ac);color:var(--act);border-color:var(--ac)}
+nav b{background:var(--ac);color:var(--act);border-radius:10px;padding:0 7px;font-size:13px;margin-left:4px}nav .on b{background:var(--act);color:var(--ac)}
+.ic{padding:4px 9px}.lk{flex:1;text-align:left;border:0;background:transparent;padding:6px 0}.lk.on{color:var(--ac);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:0 0 12px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;min-width:0;width:100%}
+input[type=checkbox]{width:auto;margin-right:6px}
+.add{display:flex;gap:8px;margin-top:10px}.add.col{flex-direction:column}.two{display:flex;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)}
+.m{color:var(--mut);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.aula{background:#4a7fd1}.comp{background:#d1844a}.livre{background:#4fa36a}
+.t{font-variant-numeric:tabular-nums;color:var(--mut);margin-right:4px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.g3{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}
+.ent{border-top:1px solid var(--bd);padding:8px 0}.ent p{margin:4px 0 0}
+.hd{cursor:grab;touch-action:none;user-select:none;color:var(--mut);padding:2px 8px;font-size:20px;line-height:1}
+section.over{outline:2px dashed var(--ac);outline-offset:-2px}
+.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--card);border:1px solid var(--ac);border-radius:8px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:80vw}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.note{color:var(--ac);font-size:14px;margin:0 0 10px}
+:root[data-theme="paper"]{--bg:#f3eee0;--grid:#e7dfca;--card:#fbf8ef;--tx:#2e2a22;--mut:#6f6759;--bd:#dcd4be;--ac:#4f7a52;--act:#fff}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;touch-action:pan-y}.cal .w{text-align:center;color:var(--mut);font-size:12px}
+.dia{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 2px;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.dia b{font-weight:500;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%}.dia.hj b{background:var(--ac);color:var(--act)}.dia.sel{box-shadow:0 0 0 2px var(--ac) inset}
+.dia span{display:flex;gap:2px;flex-wrap:wrap;justify-content:center}.dia u{width:7px;height:7px;border-radius:50%}
+.ano{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;touch-action:pan-y}
+.mini{background:var(--bg);color:var(--tx);border:1px solid var(--bd);padding:8px;text-align:left}.mini b{display:block;margin-bottom:4px;font-size:14px}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;font-size:9px;text-align:center}.mg i{font-style:normal;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}.mg i.hj{outline:1px solid var(--ac)}
+.lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px}
+.sw{width:34px;height:34px;border-radius:50%;padding:0;border:2px solid var(--bd);color:#fff}.cl{width:44px;height:38px;padding:2px;flex:none}
+</style></head><body><main>
+<h1>Organizador de estudos</h1><nav id="nav"></nav><div id="v"></div>
+</main>
+<script>
+const K='organizador-v1',DEF={materias:[],entradas:[],rotina:[],habitos:[],checks:{},eventos:[],cats:[{id:'c1',nome:'Prova',cor:'#d64545'},{id:'c2',nome:'Prazo',cor:'#e08a2c'},{id:'c3',nome:'Data importante',cor:'#3b5bdb'},{id:'c4',nome:'Aniversário',cor:'#2f9e6e'}],cfg:{tema:'auto',ac:null}},INT=[1,3,7,14,30];
+const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],TABS=[['hoje','Hoje'],['cal','Calendário'],['rotina','Rotina'],['mat','Matérias'],['rev','Revisões'],['ana','Análise'],['cfg','Ajustes']];
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=Object.assign({},DEF)}
+let tab='hoje',mid=null,edit=null,conf=null,msg='';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d+n);return iso(x)};
+const today=()=>iso(new Date()),fmt=d=>{const[y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
+const nome=id=>(S.materias.find(x=>x.id===id)||{nome:'(apagada)'}).nome;
+const nextDue=e=>addDays(e.last||e.data,INT[e.done]);
+const dueList=()=>S.entradas.filter(e=>e.done<INT.length&&nextDue(e)<=today()).sort((a,b)=>nextDue(a).localeCompare(nextDue(b)));
+const delBtn=(k,id)=>`<button class="ic" onclick="del('${k}','${id}')">${conf===k+id?(k==='m'?'Apagar matéria e diário?':k==='c'?'Apagar categoria e eventos?':'Confirmar?'):'×'}</button>`;
+function go(t){tab=t;conf=null;edit=null;msg='';render()}
+function del(k,id){
+ if(conf!==k+id){conf=k+id;render();return}
+ conf=null;
+ if(k==='m'){S.materias=S.materias.filter(x=>x.id!==id);S.entradas=S.entradas.filter(x=>x.mid!==id);S.rotina=S.rotina.filter(x=>x.mid!==id);if(mid===id)mid=null}
+ if(k==='e')S.entradas=S.entradas.filter(x=>x.id!==id);
+ if(k==='h')S.habitos=S.habitos.filter(x=>x.id!==id);
+ if(k==='r')S.rotina=S.rotina.filter(x=>x.id!==id);
+ if(k==='v')S.eventos=S.eventos.filter(x=>x.id!==id);
+ if(k==='c'){S.cats=S.cats.filter(x=>x.id!==id);S.eventos=S.eventos.filter(x=>x.cat!==id)}
+ save();render();
+}
+function addMat(){const n=$('#mn').value.trim();if(!n)return;const id=uid();S.materias.push({id,nome:n});mid=id;save();render()}
+function saveMat(id){const n=$('#mr').value.trim();if(n)S.materias.find(x=>x.id===id).nome=n;edit=null;save();render()}
+function openMat(id){mid=mid===id?null:id;conf=null;render()}
+function addEnt(m){
+ const t=$('#et').value.trim(),d=$('#ed').value||today(),mm=m||($('#em')&&$('#em').value);
+ if(!t||!mm)return;S.entradas.push({id:uid(),mid:mm,data:d,texto:t,done:0,last:d});save();render();
+}
+function revisei(id){const e=S.entradas.find(x=>x.id===id);e.done++;e.last=today();save();render()}
+function addHab(){const n=$('#hn').value.trim();if(!n)return;S.habitos.push({id:uid(),nome:n});save();render()}
+function tog(id){const t=today(),c=S.checks[t]||(S.checks[t]=[]),i=c.indexOf(id);i<0?c.push(id):c.splice(i,1);save();render()}
+function addRot(){
+ const tp=$('#rt').value;let n=$('#rn').value.trim(),m=null;if(tp==='aula'){const nm=$('#rnm').value.trim();if(nm){m=uid();S.materias.push({id:m,nome:nm})}else m=$('#rm')&&$('#rm').value;if(!m){msg='Escolha uma matéria ou cadastre uma nova para a aula.';render();return}n=''}else if(!n)return;
+ msg='';S.rotina.push({id:uid(),dia:+$('#rd').value,tipo:tp,mid:m,ini:$('#ri').value||'00:00',fim:$('#rf').value||'00:00',titulo:n});save();render();
+}
+const ACS=['#3b5bdb','#2f9e6e','#d9730d','#d6336c','#7048e8'],MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let cv='mes',cy=new Date().getFullYear(),cm=new Date().getMonth(),cd=today(),pd=0;
+const cor=id=>(S.cats.find(c=>c.id===id)||{cor:'#888'}).cor,evDia=d=>S.eventos.filter(e=>e.data===d);
+const diaPad=(y,m)=>{const n=new Date();return y===n.getFullYear()&&m===n.getMonth()?today():y+'-'+pad(m+1)+'-01'};
+function aplicar(){const r=document.documentElement,c=S.cfg;
+ if(c.tema&&c.tema!=='auto')r.dataset.theme=c.tema;else delete r.dataset.theme;
+ if(c.ac){r.style.setProperty('--ac',c.ac);r.style.setProperty('--act','#fff')}else{r.style.removeProperty('--ac');r.style.removeProperty('--act')}}
+function tema(t){S.cfg.tema=t;save();render()}
+function acento(c){S.cfg.ac=c;save();render()}
+function setCat(id,k,v){const c=S.cats.find(x=>x.id===id);if(c){c[k]=v;save()}}
+function addCat(){const n=$('#cn').value.trim();if(!n)return;S.cats.push({id:uid(),nome:n,cor:$('#cc').value});save();render()}
+function calNav(n){cm+=n;if(cm<0){cm=11;cy--}if(cm>11){cm=0;cy++}cd=diaPad(cy,cm);render()}
+function calAno(n){cy+=n;render()}
+function calMes(y,m){cv='mes';cy=y;cm=m;cd=diaPad(y,m);render()}
+function calVer(v){cv=v;render()}
+function selDia(d){cd=d;render()}
+function irHoje(){const n=new Date();calMes(n.getFullYear(),n.getMonth())}
+function addEv(){const t=$('#vt').value.trim();if(!t||!$('#vc'))return;S.eventos.push({id:uid(),data:cd,titulo:t,cat:$('#vc').value});save();render()}
+function proximos(){const t=today(),f=addDays(t,14),l=S.eventos.filter(e=>e.data>=t&&e.data<=f).sort((a,b)=>a.data.localeCompare(b.data));
+ return l.length?`<section><h3>Próximos 14 dias</h3>${l.map(e=>`<div class="row"><span><span class="dot" style="background:${cor(e.cat)}"></span><span class="t">${fmt(e.data)}</span>${esc(e.titulo)}</span></div>`).join('')}</section>`:''}
+function vCal(){
+ if(cv==='ano')return vAno();
+ const n=new Date(cy,cm+1,0).getDate(),st=new Date(cy,cm,1).getDay(),t=today();
+ let c=['D','S','T','Q','Q','S','S'].map(x=>`<div class="w">${x}</div>`).join('');
+ for(let i=0;i<st;i++)c+='<i></i>';
+ for(let d=1;d<=n;d++){const s=cy+'-'+pad(cm+1)+'-'+pad(d);c+=`<button class="dia ${s===t?'hj':''} ${s===cd?'sel':''}" onclick="selDia('${s}')"><b>${d}</b><span>${evDia(s).slice(0,4).map(e=>`<u style="background:${cor(e.cat)}"></u>`).join('')}</span></button>`}
+ const[yy,mm,dd]=cd.split('-');
+ return `<h2>Calendário</h2><section><div class="calh"><button class="g" onclick="calNav(-1)">‹</button><b>${MES[cm]} ${cy}</b><button class="g" onclick="calNav(1)">›</button></div><div class="cal">${c}</div><div class="chips" style="margin-top:10px"><button class="ic" onclick="calVer('ano')">Ver o ano todo</button><button class="ic" onclick="irHoje()">Hoje</button></div></section>
+ <section><h3>${dd}/${mm}/${yy}</h3>${evDia(cd).map(e=>`<div class="row"><span><span class="dot" style="background:${cor(e.cat)}"></span>${esc(e.titulo)} <span class="m">${esc((S.cats.find(x=>x.id===e.cat)||{nome:''}).nome)}</span></span>${delBtn('v',e.id)}</div>`).join('')||'<p class="m">Nada marcado neste dia.</p>'}
+ ${S.cats.length?`<div class="add col"><div class="two"><input id="vt" placeholder="Novo evento" onkeydown="if(event.key==='Enter')addEv()"><select id="vc" style="width:auto">${S.cats.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></div><button onclick="addEv()">Adicionar ao dia</button></div>`:'<p class="m">Crie categorias na aba Ajustes.</p>'}</section>`;
+}
+function vAno(){
+ const t=today();let h=`<h2>Calendário</h2><section><div class="calh"><button class="g" onclick="calAno(-1)">‹</button><b>${cy}</b><button class="g" onclick="calAno(1)">›</button></div><p class="m" style="margin-top:0">Toque em um mês para abrir. As cores são as categorias.</p><div class="ano">`;
+ for(let m=0;m<12;m++){
+  const st=new Date(cy,m,1).getDay(),n=new Date(cy,m+1,0).getDate();let c='';for(let i=0;i<st;i++)c+='<i></i>';
+  for(let d=1;d<=n;d++){const s=cy+'-'+pad(m+1)+'-'+pad(d),cs=[...new Set(evDia(s).map(e=>e.cat))],bg=cs.length>1?`linear-gradient(135deg,${cor(cs[0])} 50%,${cor(cs[1])} 50%)`:cs.length?cor(cs[0]):'';
+   c+=`<i class="${s===t?'hj':''}" ${bg?`style="background:${bg};color:#fff"`:''}>${d}</i>`}
+  h+=`<button class="mini" onclick="calMes(${cy},${m})"><b>${MES[m]}</b><div class="mg">${c}</div></button>`}
+ return h+`</div><p style="margin-bottom:0">${S.cats.map(c=>`<span class="m"><span class="lg" style="background:${c.cor}"></span>${esc(c.nome)}</span>`).join('')}</p></section>`;
+}
+function vCfg(){
+ const T=[['auto','Automático'],['light','Branco'],['paper','Papel'],['dark','Escuro']];
+ return `<h2>Ajustes</h2><section><h3>Fundo</h3><div class="chips">${T.map(([k,l])=>`<button class="${S.cfg.tema===k?'':'g'}" onclick="tema('${k}')">${l}</button>`).join('')}</div><h3 style="margin-top:12px">Cor de destaque</h3><div class="chips">${ACS.map(c=>`<button class="sw" style="background:${c}" aria-label="${c}" onclick="acento('${c}')">${S.cfg.ac===c?'✓':''}</button>`).join('')}<button class="${S.cfg.ac?'g':''}" onclick="acento(null)">Padrão do fundo</button></div></section>
+ <section><h3>Categorias do calendário</h3>${S.cats.map(c=>`<div class="row"><span class="two" style="flex:1"><input type="color" class="cl" value="${c.cor}" onchange="setCat('${c.id}','cor',this.value)"><input value="${esc(c.nome)}" onchange="setCat('${c.id}','nome',this.value)"></span>${delBtn('c',c.id)}</div>`).join('')}<div class="add"><input type="color" class="cl" id="cc" value="#3b5bdb"><input id="cn" placeholder="Nova categoria (ex.: Seminário)" onkeydown="if(event.key==='Enter')addCat()"><button onclick="addCat()">Adicionar</button></div></section>`;
+}
+const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+document.addEventListener('touchstart',e=>{pd=e.touches.length===2?dist(e.touches):0},{passive:true});
+document.addEventListener('touchmove',e=>{if(tab!=='cal'||e.touches.length!==2||!pd)return;const r=dist(e.touches)/pd;if(r<.75&&cv==='mes'){cv='ano';pd=0;render()}else if(r>1.3&&cv==='ano'){cv='mes';pd=0;render()}},{passive:true});
+document.addEventListener('gesturestart',e=>{if(tab==='cal')e.preventDefault()});
+addEventListener('wheel',e=>{if(tab!=='cal'||!e.ctrlKey)return;e.preventDefault();if(e.deltaY>0&&cv==='mes'){cv='ano';render()}else if(e.deltaY<0&&cv==='ano'){cv='mes';render()}},{passive:false});
+const rtitle=r=>r.mid?nome(r.mid):r.titulo;
+function rtipo(){const a=$('#rt').value==='aula',rm=$('#rm');if(rm)rm.hidden=!a;$('#rnm').hidden=!a;$('#rn').hidden=a}
+function openDiario(id){tab='mat';mid=id;conf=null;render()}
+function cpDia(a,b){
+ let n=0;
+ S.rotina.filter(r=>r.dia===a).forEach(r=>{
+  if(S.rotina.some(x=>x.dia===b&&x.tipo===r.tipo&&x.ini===r.ini&&x.fim===r.fim&&x.mid===r.mid&&x.titulo===r.titulo))return;
+  S.rotina.push(Object.assign({},r,{id:uid(),dia:b}));n++;
+ });
+ msg=n?`Copiado: ${DIAS[a]} → ${DIAS[b]} (${n} bloco${n>1?'s':''}).`:`${DIAS[b]} já tem esses blocos.`;
+ save();render();
+}
+let dg=null;
+function dragStart(ev,id){
+ ev.preventDefault();
+ const r=S.rotina.find(x=>x.id===id),g=document.createElement('div');
+ g.className='ghost';g.textContent=r.ini+'–'+r.fim+' '+rtitle(r);document.body.appendChild(g);
+ dg={id,g,over:null};dragMove(ev);
+ document.addEventListener('pointermove',dragMove);document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);
+}
+function dragMove(ev){
+ dg.g.style.left=(ev.clientX+12)+'px';dg.g.style.top=(ev.clientY+12)+'px';
+ const s=document.elementFromPoint(ev.clientX,ev.clientY),t=s&&s.closest('[data-dia]');
+ if(dg.over&&dg.over!==t)dg.over.classList.remove('over');
+ if(t)t.classList.add('over');dg.over=t;
+}
+function dragEnd(){
+ document.removeEventListener('pointermove',dragMove);document.removeEventListener('pointerup',dragEnd);document.removeEventListener('pointercancel',dragEnd);
+ const r=S.rotina.find(x=>x.id===dg.id),t=dg.over;dg.g.remove();
+ if(t&&r&&+t.dataset.dia!==r.dia){msg='Movido para '+DIAS[+t.dataset.dia]+'.';r.dia=+t.dataset.dia;save()}
+ dg=null;render();
+}
+function bkGen(){$('#bk').value=JSON.stringify(S)}
+function bkRes(){try{const o=JSON.parse($('#bk').value);if(!o.materias)throw 0;S=Object.assign({},DEF,o);save();render()}catch(e){$('#bm').textContent='Backup inválido: cole o texto completo gerado por “Gerar backup”.'}}
+
+function entForm(m){
+ if(!S.materias.length)return '<p class="m">Cadastre uma matéria na aba Matérias para começar o diário.</p>';
+ return `<div class="add col">${m?'':`<select id="em">${S.materias.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select>`}<input id="ed" type="date" value="${today()}"><textarea id="et" rows="3" placeholder="Conteúdo visto, o que li, o que achei interessante…"></textarea><button onclick="addEnt(${m?`'${m}'`:'null'})">Salvar no diário</button></div>`;
+}
+function vHoje(due){
+ const dow=new Date().getDay(),ck=S.checks[today()]||[];
+ const ag=S.rotina.filter(r=>r.dia===dow).sort((a,b)=>a.ini.localeCompare(b.ini));
+ return `<h2>${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h2>
+ <section><h3>Agenda de hoje</h3>${ag.length?ag.map(r=>`<div class="row"><span><span class="dot ${r.tipo}"></span><span class="t">${r.ini}–${r.fim}</span>${esc(rtitle(r))}</span>${r.mid?`<button class="ic" onclick="openDiario('${r.mid}')">Diário</button>`:''}</div>`).join(''):'<p class="m">Nada fixo hoje. Monte sua semana na aba Rotina.</p>'}</section>
+ <section><h3>Hábitos de hoje</h3>${S.habitos.map(h=>`<div class="row"><label><input type="checkbox" ${ck.includes(h.id)?'checked':''} onchange="tog('${h.id}')">${esc(h.nome)}</label>${delBtn('h',h.id)}</div>`).join('')||'<p class="m">Nenhum hábito ainda. Adicione o primeiro abaixo.</p>'}
+ <div class="add"><input id="hn" placeholder="Novo hábito (ex.: revisar 20 min)" onkeydown="if(event.key==='Enter')addHab()"><button onclick="addHab()">Adicionar</button></div></section>
+ ${proximos()}<section><h3>Revisões</h3>${due.length?`<p>${due.length} pendente${due.length>1?'s':''}. Faça só as 5 primeiras hoje; o resto espera sua vez.</p><button onclick="go('rev')">Abrir revisões</button>`:'<p class="m">Nenhuma revisão pendente hoje.</p>'}</section>
+ <section><h3>O que estudei</h3>${entForm(null)}</section>`;
+}
+function vRot(){
+ const ord=[1,2,3,4,5,6,0];
+ return `<h2>Rotina semanal fixa</h2>${msg?`<p class="note">${esc(msg)}</p>`:''}<p class="m" style="margin-top:0">Arraste o ⠿ de um bloco para outro dia, ou use “Copiar para” dentro de cada dia.</p><section><div class="add col"><div class="two"><select id="rd">${ord.map(d=>`<option value="${d}">${DIAS[d]}</option>`).join('')}</select><select id="rt" onchange="rtipo()"><option value="aula">Aula</option><option value="comp">Compromisso</option><option value="livre">Horário livre para estudar</option></select></div><div class="two"><input id="ri" type="time" value="08:00"><input id="rf" type="time" value="10:00"></div>${S.materias.length?`<select id="rm">${S.materias.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select>`:''}<input id="rnm" placeholder="${S.materias.length?'Ou cadastre uma matéria nova aqui':'Nome da matéria (aula)'}"><input id="rn" hidden placeholder="Título (ex.: Reunião, Monitoria)" onkeydown="if(event.key==='Enter')addRot()"><button onclick="addRot()">Adicionar à rotina</button></div></section>`
+ +ord.map(d=>{const l=S.rotina.filter(r=>r.dia===d).sort((a,b)=>a.ini.localeCompare(b.ini));
+  return `<section data-dia="${d}"><h3>${DIAS[d]}</h3>${l.length?`<div class="chips"><span class="m">Copiar para</span>${ord.filter(x=>x!==d).map(x=>`<button class="ic" onclick="cpDia(${d},${x})">${DIAS[x].slice(0,3)}</button>`).join('')}</div>`:''}${l.length?l.map(r=>`<div class="row"><span><span class="dot ${r.tipo}"></span><span class="t">${r.ini}–${r.fim}</span>${esc(rtitle(r))}</span><span class="two" style="align-items:center"><span class="hd" onpointerdown="dragStart(event,'${r.id}')" title="Arraste para outro dia">⠿</span>${delBtn('r',r.id)}</span></div>`).join(''):'<p class="m">Livre.</p>'}</section>`}).join('');
+}
+function vMat(){
+ const m=S.materias.find(x=>x.id===mid);
+ let h=`<h2>Matérias</h2><section><div class="add" style="margin:0 0 6px"><input id="mn" placeholder="Nova matéria" onkeydown="if(event.key==='Enter')addMat()"><button onclick="addMat()">Adicionar</button></div>`;
+ h+=S.materias.map(x=>{const n=S.entradas.filter(e=>e.mid===x.id).length;
+  return edit===x.id?`<div class="row"><input id="mr" value="${esc(x.nome)}" onkeydown="if(event.key==='Enter')saveMat('${x.id}')"><span class="two"><button onclick="saveMat('${x.id}')">Salvar</button><button class="g" onclick="edit=null;render()">Cancelar</button></span></div>`
+  :`<div class="row"><button class="lk ${mid===x.id?'on':''}" onclick="openMat('${x.id}')">${esc(x.nome)} <span class="m">${n} registro${n===1?'':'s'}</span></button><span class="two"><button class="ic" onclick="edit='${x.id}';conf=null;render()">Editar</button>${delBtn('m',x.id)}</span></div>`}).join('')||'<p class="m">Nenhuma matéria. Adicione a primeira acima.</p>';
+ h+='</section>';
+ if(m){
+  const es=S.entradas.filter(e=>e.mid===m.id).sort((a,b)=>b.data.localeCompare(a.data));
+  h+=`<section><h3>Diário de ${esc(m.nome)}</h3>${entForm(m.id)}${es.map(e=>`<div class="ent"><div class="row" style="border:0;padding:0"><b>${fmt(e.data)}</b><span class="m">${e.done>=INT.length?'revisão concluída':'próxima revisão '+fmt(nextDue(e))}</span>${delBtn('e',e.id)}</div><p>${esc(e.texto).replace(/\n/g,'<br>')}</p></div>`).join('')}</section>`;
+ }
+ return h;
+}
+function vRev(due){
+ const l=due.slice(0,5);
+ return `<h2>Revisões</h2><section><p class="m" style="margin-top:0">Cada registro do diário volta para revisão depois de 1, 3, 7, 14 e 30 dias. Aparecem no máximo 5 por vez, para o acúmulo não virar bolo.</p></section>`
+ +(l.length?l.map(e=>`<section><h3>${esc(nome(e.mid))} · ${fmt(e.data)}</h3><p style="margin-top:0">${esc(e.texto).replace(/\n/g,'<br>')}</p><button onclick="revisei('${e.id}')">Revisei</button></section>`).join('')+(due.length>5?`<p class="m">+${due.length-5} esperando; entram conforme você termina estas.</p>`:''):'<section><p class="m" style="margin:0">Nada para revisar agora. Registre o que estudou no diário e as revisões aparecem aqui.</p></section>');
+}
+function vAna(){
+ const t=today(),w=Array.from({length:7},(_,i)=>addDays(t,-i)),mo=Array.from({length:new Date().getDate()},(_,i)=>addDays(t,-i));
+ const pc=(h,ds)=>Math.round(100*ds.filter(d=>(S.checks[d]||[]).includes(h.id)).length/ds.length);
+ const bar=p=>`<div><div class="bar"><i style="width:${p}%"></i></div>${p}%</div>`;
+ const cnt=(id,ds)=>S.entradas.filter(e=>e.mid===id&&ds.includes(e.data)).length;
+ const dias=new Set(S.entradas.filter(e=>w.includes(e.data)).map(e=>e.data)).size;
+ return `<h2>Análise</h2><section><h3>Hábitos (7 dias · mês até hoje)</h3>${S.habitos.map(h=>`<div class="g3"><span>${esc(h.nome)}</span>${bar(pc(h,w))}${bar(pc(h,mo))}</div>`).join('')||'<p class="m">Adicione hábitos na aba Hoje.</p>'}</section>
+ <section><h3>Estudo registrado</h3><p style="margin-top:0">Você registrou estudo em ${dias} dos últimos 7 dias.</p>${S.materias.map(x=>`<div class="g3"><span>${esc(x.nome)}</span><span>${cnt(x.id,w)} na semana</span><span>${cnt(x.id,mo)} no mês</span></div>`).join('')||'<p class="m">Sem matérias ainda.</p>'}</section>
+ <section><h3>Backup dos dados</h3><p class="m" style="margin-top:0">Os dados ficam só neste navegador. Gere o backup, copie o texto e guarde em um lugar seguro; cole aqui para restaurar.</p><textarea id="bk" rows="3"></textarea><div class="add"><button onclick="bkGen()">Gerar backup</button><button class="g" onclick="bkRes()">Restaurar</button></div><p id="bm" class="m"></p></section>`;
+}
+function render(){
+ aplicar();const due=dueList();
+ $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}${k==='rev'&&due.length?`<b>${due.length}</b>`:''}</button>`).join('');
+ $('#v').innerHTML=({hoje:vHoje,cal:vCal,rotina:vRot,mat:vMat,rev:vRev,ana:vAna,cfg:vCfg})[tab](due);
+}
+render();
+</script></body></html>
