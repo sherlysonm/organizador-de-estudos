@@ -55,7 +55,7 @@ const K='organizador-v1',DEF={materias:[],entradas:[],rotina:[],habitos:[],check
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],TABS=[['hoje','Hoje'],['cal','Calendário'],['rotina','Rotina'],['mat','Matérias'],['rev','Revisões'],['ana','Análise'],['cfg','Ajustes']];
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=Object.assign({},DEF)}
 let tab='hoje',mid=null,edit=null,conf=null,msg='';
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{S._t=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}window.nuvemSalvar&&window.nuvemSalvar()};
 const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -133,7 +133,7 @@ function vAno(){
 }
 function vCfg(){
  const T=[['auto','Automático'],['light','Branco'],['paper','Papel'],['dark','Escuro']];
- return `<h2>Ajustes</h2><section><h3>Fundo</h3><div class="chips">${T.map(([k,l])=>`<button class="${S.cfg.tema===k?'':'g'}" onclick="tema('${k}')">${l}</button>`).join('')}</div><h3 style="margin-top:12px">Cor de destaque</h3><div class="chips">${ACS.map(c=>`<button class="sw" style="background:${c}" aria-label="${c}" onclick="acento('${c}')">${S.cfg.ac===c?'✓':''}</button>`).join('')}<button class="${S.cfg.ac?'g':''}" onclick="acento(null)">Padrão do fundo</button></div></section>
+ return `<h2>Ajustes</h2>${vConta()}<section><h3>Fundo</h3><div class="chips">${T.map(([k,l])=>`<button class="${S.cfg.tema===k?'':'g'}" onclick="tema('${k}')">${l}</button>`).join('')}</div><h3 style="margin-top:12px">Cor de destaque</h3><div class="chips">${ACS.map(c=>`<button class="sw" style="background:${c}" aria-label="${c}" onclick="acento('${c}')">${S.cfg.ac===c?'✓':''}</button>`).join('')}<button class="${S.cfg.ac?'g':''}" onclick="acento(null)">Padrão do fundo</button></div></section>
  <section><h3>Categorias do calendário</h3>${S.cats.map(c=>`<div class="row"><span class="two" style="flex:1"><input type="color" class="cl" value="${c.cor}" onchange="setCat('${c.id}','cor',this.value)"><input value="${esc(c.nome)}" onchange="setCat('${c.id}','nome',this.value)"></span>${delBtn('c',c.id)}</div>`).join('')}<div class="add"><input type="color" class="cl" id="cc" value="#3b5bdb"><input id="cn" placeholder="Nova categoria (ex.: Seminário)" onkeydown="if(event.key==='Enter')addCat()"><button onclick="addCat()">Adicionar</button></div></section>`;
 }
 const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
@@ -141,6 +141,18 @@ document.addEventListener('touchstart',e=>{pd=e.touches.length===2?dist(e.touche
 document.addEventListener('touchmove',e=>{if(tab!=='cal'||e.touches.length!==2||!pd)return;const r=dist(e.touches)/pd;if(r<.75&&cv==='mes'){cv='ano';pd=0;render()}else if(r>1.3&&cv==='ano'){cv='mes';pd=0;render()}},{passive:true});
 document.addEventListener('gesturestart',e=>{if(tab==='cal')e.preventDefault()});
 addEventListener('wheel',e=>{if(tab!=='cal'||!e.ctrlKey)return;e.preventDefault();if(e.deltaY>0&&cv==='mes'){cv='ano';render()}else if(e.deltaY<0&&cv==='ano'){cv='mes';render()}},{passive:false});
+const vazio=(o=S)=>['materias','entradas','rotina','habitos','eventos'].every(k=>!(o[k]||[]).length)&&!Object.keys(o.checks||{}).length;
+const dadosLocais=()=>JSON.stringify(S),tLocal=()=>S._t||0,dadosUid=()=>S._u;
+function marcarUid(u){S._u=u;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function aplicarRemoto(o){S=Object.assign({},DEF,o);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render()}
+function stat(){const n=window.nv;$('h1').textContent='Organizador de estudos'+(n&&n.user&&n.estado?' \u00b7 '+n.estado:'')}
+function bannerNuvem(){const n=window.nv;return n&&n.conf?`<section><p style="margin-top:0">Esta conta j\u00e1 tem dados na nuvem e este aparelho tamb\u00e9m tem dados. Qual vers\u00e3o voc\u00ea quer manter?</p><div class="chips"><button onclick="nuvemUsarNuvem()">Usar os da nuvem</button><button class="g" onclick="nuvemUsarLocal()">Enviar os deste aparelho</button></div></section>`:''}
+function vConta(){const n=window.nv;
+ if(!n)return '<section><h3>Conta e sincroniza\u00e7\u00e3o</h3><p class="m" style="margin:0">Carregando o servi\u00e7o de conta\u2026 (precisa de internet)</p></section>';
+ return '<section><h3>Conta e sincroniza\u00e7\u00e3o</h3>'+(n.user?`<p style="margin-top:0">Conectado como <b>${esc(n.user.email)}</b></p><p class="m">Estado: ${esc(n.estado||'')}</p><button class="g" onclick="nuvemSair()">Sair</button>`
+ :`<p class="m" style="margin-top:0">Entre para salvar seus dados na nuvem e usar em v\u00e1rios aparelhos.</p><div class="add col"><input id="ce" type="email" placeholder="E-mail" autocomplete="username"><input id="cp" type="password" placeholder="Senha (m\u00edn. 6 caracteres)" autocomplete="current-password" onkeydown="if(event.key==='Enter')contaEntrar(0)"><div class="two"><button onclick="contaEntrar(0)">Entrar</button><button class="g" onclick="contaEntrar(1)">Criar conta</button></div><button class="g" onclick="contaReset()">Esqueci a senha</button></div>`)+`<p id="cm" class="note" style="margin:8px 0 0">${esc(n.msg||'')}</p></section>`}
+function contaEntrar(novo){window.nuvemAuth($('#ce').value.trim(),$('#cp').value,novo)}
+function contaReset(){window.nuvemReset($('#ce').value.trim())}
 const rtitle=r=>r.mid?nome(r.mid):r.titulo;
 function rtipo(){const a=$('#rt').value==='aula',rm=$('#rm');if(rm)rm.hidden=!a;$('#rnm').hidden=!a;$('#rn').hidden=a}
 function openDiario(id){tab='mat';mid=id;conf=null;render()}
@@ -225,9 +237,40 @@ function vAna(){
  <section><h3>Backup dos dados</h3><p class="m" style="margin-top:0">Os dados ficam só neste navegador. Gere o backup, copie o texto e guarde em um lugar seguro; cole aqui para restaurar.</p><textarea id="bk" rows="3"></textarea><div class="add"><button onclick="bkGen()">Gerar backup</button><button class="g" onclick="bkRes()">Restaurar</button></div><p id="bm" class="m"></p></section>`;
 }
 function render(){
- aplicar();const due=dueList();
+ aplicar();stat();const due=dueList();
  $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${l}${k==='rev'&&due.length?`<b>${due.length}</b>`:''}</button>`).join('');
- $('#v').innerHTML=({hoje:vHoje,cal:vCal,rotina:vRot,mat:vMat,rev:vRev,ana:vAna,cfg:vCfg})[tab](due);
+ $('#v').innerHTML=bannerNuvem()+({hoje:vHoje,cal:vCal,rotina:vRot,mat:vMat,rev:vRev,ana:vAna,cfg:vCfg})[tab](due);
 }
 render();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAtcBRF6i1h1q47MYq3s36KIx4SzBj-hbU",authDomain:"organizador-estudos-c5c03.firebaseapp.com",projectId:"organizador-estudos-c5c03",storageBucket:"organizador-estudos-c5c03.firebasestorage.app",messagingSenderId:"234662724410",appId:"1:234662724410:web:cd8330bb48e7364dc58603"});
+const auth=getAuth(app),db=getFirestore(app),nv=window.nv={user:null,estado:'',msg:'',conf:null};
+let ref=null,tm=null,unsub=null;
+const say=(e,m,r)=>{nv.estado=e;if(m!==undefined)nv.msg=m;if(r===2){const c=document.getElementById('cm');if(c)c.textContent=nv.msg}else if(r)render();else stat()};
+const ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/invalid-email':'E-mail inv\u00e1lido.','auth/email-already-in-use':'Este e-mail j\u00e1 tem conta. Use \u201cEntrar\u201d.','auth/weak-password':'Senha fraca: use pelo menos 6 caracteres.','auth/missing-password':'Digite a senha.','auth/network-request-failed':'Sem conex\u00e3o com a internet.','auth/too-many-requests':'Muitas tentativas. Tente de novo mais tarde.','auth/unauthorized-domain':'Dom\u00ednio n\u00e3o autorizado no Firebase (Authentication > Configura\u00e7\u00f5es).'};
+const erro=x=>ERR[x.code]||('Erro: '+x.code);
+window.nuvemAuth=async(e,p,novo)=>{say(nv.estado,'',2);try{novo?await createUserWithEmailAndPassword(auth,e,p):await signInWithEmailAndPassword(auth,e,p)}catch(x){say(nv.estado,erro(x),2)}};
+window.nuvemReset=async e=>{if(!e){say(nv.estado,'Digite seu e-mail acima.',2);return}try{await sendPasswordResetEmail(auth,e);say(nv.estado,'Enviamos um e-mail para redefinir a senha.',2)}catch(x){say(nv.estado,erro(x),2)}};
+window.nuvemSair=()=>signOut(auth);
+const enviar=async()=>{if(!ref||nv.conf)return;try{marcarUid(nv.user.uid);await setDoc(ref,{dados:dadosLocais(),atualizado:tLocal()});say('sincronizado')}catch(x){say('sem conex\u00e3o: salvo s\u00f3 neste aparelho')}};
+window.nuvemSalvar=()=>{if(!ref||nv.conf)return;say('salvando\u2026');clearTimeout(tm);tm=setTimeout(enviar,1200)};
+const escuta=()=>{if(unsub)unsub();unsub=onSnapshot(ref,s=>{if(!s.exists()||s.metadata.hasPendingWrites)return;const d=s.data();if(d.atualizado>tLocal()){aplicarRemoto(JSON.parse(d.dados));say('sincronizado',undefined,1)}},()=>{})};
+window.nuvemUsarNuvem=()=>{const d=nv.conf;nv.conf=null;aplicarRemoto(JSON.parse(d.dados));marcarUid(nv.user.uid);say('sincronizado','',1);escuta()};
+window.nuvemUsarLocal=async()=>{nv.conf=null;await enviar();say(nv.estado,'',1);escuta()};
+onAuthStateChanged(auth,async u=>{
+ nv.user=u;nv.conf=null;nv.msg='';if(unsub){unsub();unsub=null}
+ if(!u){ref=null;say('','',1);return}
+ ref=doc(db,'usuarios',u.uid);say('conectando\u2026','',1);
+ let s;try{s=await getDoc(ref)}catch(x){say('sem conex\u00e3o: salvo s\u00f3 neste aparelho','',1);return}
+ const d=s.exists()?s.data():null;
+ if(!d||vazio(JSON.parse(d.dados)))await enviar();
+ else if(dadosUid()===u.uid){if(tLocal()>d.atualizado)await enviar();else aplicarRemoto(JSON.parse(d.dados))}
+ else if(vazio()){aplicarRemoto(JSON.parse(d.dados));marcarUid(u.uid)}
+ else{nv.conf=d;say('aguardando sua escolha','',1);return}
+ say('sincronizado','',1);escuta();
+});
 </script></body></html>
