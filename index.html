@@ -409,6 +409,17 @@ textarea{resize:vertical;line-height:1.5}
   background:var(--card-sub);border:1px dashed var(--bd-strong);
   border-radius:var(--r-md);color:var(--mut);font-size:13.5px;
 }
+.liv{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
+.lc{background:transparent;color:var(--tx);border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px;font-weight:500}
+.lc:hover{filter:none}.lc b{font-size:13px;font-weight:600;line-height:1.3}
+.capa{position:relative;width:100%;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--ac);color:var(--act);display:flex;align-items:center;justify-content:center;font:700 30px Georgia,serif;box-shadow:var(--sh)}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lh{display:flex;gap:14px;align-items:flex-start}.lh .capa{width:92px;flex:none}.row .capa{width:46px;flex:none;font-size:18px}
+.rt h2{font-size:18px;margin:10px 0 6px}.rt blockquote{border-left:3px solid var(--ac);margin:8px 0;padding:2px 0 2px 12px;color:var(--mut)}.rt ul,.rt ol{padding-left:22px;margin:6px 0}.rt p,.rt div{margin:4px 0}
+.ne{min-height:200px;border:1px solid var(--bd);border-radius:var(--r-sm);padding:12px;background:var(--card-sub);outline:none}
+.ne:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft);background:var(--card)}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}details>summary::-webkit-details-marker{display:none}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
 </style>
 </head>
 <body>
@@ -427,7 +438,7 @@ textarea{resize:vertical;line-height:1.5}
 </main>
 
 <script>
-const K='organizador-v1',DEF={materias:[],entradas:[],rotina:[],habitos:[],checks:{},eventos:[],cats:[{id:'c1',nome:'Prova',cor:'#d64545'},{id:'c2',nome:'Prazo',cor:'#e08a2c'},{id:'c3',nome:'Data importante',cor:'#3b5bdb'},{id:'c4',nome:'Aniversário',cor:'#2f9e6e'}],cfg:{tema:'auto',ac:null}},INT=[1,3,7,14,30];
+const K='organizador-v1',DEF={materias:[],entradas:[],rotina:[],habitos:[],checks:{},eventos:[],livros:[],cats:[{id:'c1',nome:'Prova',cor:'#d64545'},{id:'c2',nome:'Prazo',cor:'#e08a2c'},{id:'c3',nome:'Data importante',cor:'#3b5bdb'},{id:'c4',nome:'Aniversário',cor:'#2f9e6e'}],cfg:{tema:'auto',ac:null}},INT=[1,3,7,14,30];
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const ICONS={
   hoje:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
@@ -438,8 +449,9 @@ const ICONS={
   ana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
   cfg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
 };
+ICONS.liv='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>';
 const TRASH_SVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
-const TABS=[['hoje','Hoje'],['cal','Calendário'],['rotina','Rotina'],['mat','Matérias'],['rev','Revisões'],['ana','Análise'],['cfg','Ajustes']];
+const TABS=[['hoje','Hoje'],['cal','Calendário'],['rotina','Rotina'],['mat','Matérias'],['liv','Livros'],['rev','Revisões'],['ana','Análise'],['cfg','Ajustes']];
 
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){S=Object.assign({},DEF)}
 let tab='hoje',mid=null,edit=null,conf=null,msg='';
@@ -452,10 +464,12 @@ const diffDays=(a,b)=>{const[y1,m1,d1]=a.split('-').map(Number),[y2,m2,d2]=b.spl
 const today=()=>iso(new Date()),fmt=d=>{const[y,m,dd]=d.split('-');return dd+'/'+m+'/'+y.slice(2)};
 const nome=id=>(S.materias.find(x=>x.id===id)||{nome:'(apagada)'}).nome;
 const nextDue=e=>addDays(e.last||e.data,INT[e.done]);
-const dueList=()=>S.entradas.filter(e=>e.done<INT.length&&nextDue(e)<=today()).sort((a,b)=>nextDue(a).localeCompare(nextDue(b)));
+const dueList=()=>{const t=today(),b=[];
+ (S.livros||[]).forEach(l=>(l.notas||[]).forEach(n=>{if(n.rev&&n.done<INT.length){const e={id:n.id,livro:l.titulo,titulo:n.t,data:n.data,html:n.html,done:n.done,last:n.last||n.data};if(nextDue(e)<=t)b.push(e)}}));
+ return S.entradas.filter(e=>e.done<INT.length&&nextDue(e)<=t).concat(b).sort((a,b)=>nextDue(a).localeCompare(nextDue(b)))};
 const delBtn=(k,id)=>{
   const isC=conf===k+id;
-  const lbl=isC?(k==='m'?'Apagar matéria e diário?':k==='c'?'Apagar categoria e eventos?':'Confirmar?'):TRASH_SVG;
+  const lbl=isC?(k==='m'?'Apagar matéria e diário?':k==='c'?'Apagar categoria e eventos?':k==='l'?'Apagar livro e notas?':'Confirmar?'):TRASH_SVG;
   return `<button class="ic del ${isC?'confirm':''}" title="Remover" onclick="del('${k}','${id}')">${lbl}</button>`;
 };
 const srsDots=done=>`<span class="srs-dots" title="Revisões feitas: ${done} de ${INT.length}">${INT.map((_,i)=>`<i class="${i<done?'on':''}"></i>`).join('')}</span>`;
@@ -468,6 +482,8 @@ function del(k,id){
  if(k==='e')S.entradas=S.entradas.filter(x=>x.id!==id);
  if(k==='h')S.habitos=S.habitos.filter(x=>x.id!==id);
  if(k==='r')S.rotina=S.rotina.filter(x=>x.id!==id);
+ if(k==='l'){S.livros=S.livros.filter(x=>x.id!==id);if(lv===id){lv=null;ed=null}}
+ if(k==='n'){const l=S.livros.find(x=>x.id===lv);l.notas=l.notas.filter(x=>x.id!==id)}
  if(k==='v')S.eventos=S.eventos.filter(x=>x.id!==id);
  if(k==='c'){S.cats=S.cats.filter(x=>x.id!==id);S.eventos=S.eventos.filter(x=>x.cat!==id)}
  save();render();
@@ -479,7 +495,7 @@ function addEnt(m){
  const t=$('#et').value.trim(),d=$('#ed').value||today(),mm=m||($('#em')&&$('#em').value);
  if(!t||!mm)return;S.entradas.push({id:uid(),mid:mm,data:d,texto:t,done:0,last:d});save();render();
 }
-function revisei(id){const e=S.entradas.find(x=>x.id===id);e.done++;e.last=today();save();render()}
+function revisei(id){let e=S.entradas.find(x=>x.id===id);if(!e)S.livros.forEach(l=>l.notas.forEach(n=>{if(n.id===id)e=n}));e.done++;e.last=today();save();render()}
 function addHab(){const n=$('#hn').value.trim();if(!n)return;S.habitos.push({id:uid(),nome:n});save();render()}
 function tog(id){const t=today(),c=S.checks[t]||(S.checks[t]=[]),i=c.indexOf(id);i<0?c.push(id):c.splice(i,1);save();render()}
 function addRot(){
@@ -583,7 +599,7 @@ document.addEventListener('touchmove',e=>{if(tab!=='cal'||e.touches.length!==2||
 document.addEventListener('gesturestart',e=>{if(tab==='cal')e.preventDefault()});
 addEventListener('wheel',e=>{if(tab!=='cal'||!e.ctrlKey)return;e.preventDefault();if(e.deltaY>0&&cv==='mes'){cv='ano';render()}else if(e.deltaY<0&&cv==='ano'){cv='mes';render()}},{passive:false});
 
-const vazio=(o=S)=>['materias','entradas','rotina','habitos','eventos'].every(k=>!(o[k]||[]).length)&&!Object.keys(o.checks||{}).length;
+const vazio=(o=S)=>['materias','entradas','rotina','habitos','eventos','livros'].every(k=>!(o[k]||[]).length)&&!Object.keys(o.checks||{}).length;
 const dadosLocais=()=>JSON.stringify(S),tLocal=()=>S._t||0,dadosUid=()=>S._u;
 function marcarUid(u){S._u=u;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 function aplicarRemoto(o){S=Object.assign({},DEF,o);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render()}
@@ -604,6 +620,74 @@ function vConta(){const n=window.nv;
 function contaEntrar(novo){window.nuvemAuth($('#ce').value.trim(),$('#cp').value,novo)}
 function contaReset(){window.nuvemReset($('#ce').value.trim())}
 
+let lv=null,lt='lit',lq='',lres=null,ed=null;
+const LST={lendo:'Lendo',pausado:'Pausado',concluido:'Concluído'},OKT=['B','STRONG','I','EM','U','S','H2','H3','UL','OL','LI','BLOCKQUOTE','P','BR','DIV'];
+const livro=()=>S.livros.find(x=>x.id===lv);
+const capaH=l=>`<div class="capa"><span>${esc(((l.titulo||'?').trim()[0]||'?').toUpperCase())}</span>${l.capa?`<img src="${esc(l.capa)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`;
+function limpa(h){
+ const t=document.createElement('template');t.innerHTML=h||'';
+ (function w(n){[...n.childNodes].forEach(c=>{
+  if(c.nodeType===3)return;
+  if(c.nodeType!==1){c.remove();return}
+  w(c);
+  if(!OKT.includes(c.tagName)){c.replaceWith(...c.childNodes);return}
+  [...c.attributes].forEach(a=>c.removeAttribute(a.name));
+ })})(t.content);
+ return t.innerHTML;
+}
+function abrirLivro(id){lv=id;ed=null;conf=null;render()}
+function voltarLivros(){lv=null;ed=null;conf=null;render()}
+async function buscarCapa(){
+ lq=$('#lq').value.trim();if(!lq)return;
+ lres={items:null};render();
+ const q=encodeURIComponent(lq),g=u=>fetch(u).then(r=>r.json());
+ const[a,b]=await Promise.allSettled([g('https://openlibrary.org/search.json?limit=8&fields=title,author_name,cover_i&q='+q),g('https://www.googleapis.com/books/v1/volumes?maxResults=8&q='+q)]);
+ let it=[];
+ if(b.status==='fulfilled')(b.value.items||[]).forEach(x=>{const v=x.volumeInfo||{};it.push({titulo:(v.title||'')+(v.subtitle?': '+v.subtitle:''),autor:(v.authors||[])[0]||'',capa:((v.imageLinks||{}).thumbnail||'').replace('http:','https:')})});
+ if(a.status==='fulfilled')(a.value.docs||[]).forEach(d=>it.push({titulo:d.title||'',autor:(d.author_name||[])[0]||'',capa:d.cover_i?'https://covers.openlibrary.org/b/id/'+d.cover_i+'-M.jpg':''}));
+ const vis=new Set();
+ it=it.filter(x=>{const k=(x.titulo+x.autor).toLowerCase();if(!x.titulo||vis.has(k))return false;vis.add(k);return true}).sort((x,y)=>!!y.capa-!!x.capa).slice(0,8);
+ lres={items:it,erro:a.status==='rejected'&&b.status==='rejected'?'Não consegui buscar agora. Verifique a internet ou adicione sem capa.':''};
+ render();
+}
+function addLivro(i){
+ lq=$('#lq')?$('#lq').value.trim():lq;
+ const r=i>=0?lres.items[i]:{titulo:lq,autor:'',capa:''};if(!r.titulo)return;
+ const id=uid();S.livros.unshift({id,titulo:r.titulo,autor:r.autor,capa:r.capa,tipo:lt,status:'lendo',notas:[]});
+ lres=null;lq='';lv=id;save();render();
+}
+function setStatus(v){livro().status=v;save();render()}
+function novaNota(){ed={id:null,draft:null};render()}
+function editaNota(id){ed={id,draft:null};render()}
+function cancelaNota(){ed=null;render()}
+function fmtTxt(c,v){document.execCommand(c,false,v||null);$('#ne').focus()}
+function salvaNota(){
+ const l=livro(),t=$('#nt').value.trim(),h=limpa($('#ne').innerHTML),r=$('#nr').checked;
+ if(!t&&!$('#ne').textContent.trim())return;
+ let n=ed.id&&l.notas.find(x=>x.id===ed.id);
+ if(!n){n={id:uid(),data:today(),done:0,last:today(),rev:false};l.notas.unshift(n)}
+ if(r&&!n.rev){n.done=0;n.last=today()}
+ Object.assign(n,{t,html:h,rev:r});ed=null;save();render();
+}
+function togRev(id){const n=livro().notas.find(x=>x.id===id);n.rev=!n.rev;if(n.rev){n.done=0;n.last=today()}save();render()}
+const tb=(c,v,x)=>`<button type="button" class="ic" onmousedown="event.preventDefault()" onclick="fmtTxt('${c}'${v?`,'${v}'`:''})">${x}</button>`;
+function vLiv(){
+ const l=livro();if(l)return vLivro(l);
+ const grp=(tp,nm)=>{const ls=S.livros.filter(x=>x.tipo===tp);return `<section><h3><span>${nm}</span><span class="m" style="text-transform:none;font-weight:500">${ls.length}</span></h3>${ls.length?`<div class="liv">${ls.map(x=>`<button class="lc" onclick="abrirLivro('${x.id}')">${capaH(x)}<b>${esc(x.titulo)}</b><span class="m" style="font-size:12px">${LST[x.status]||''}</span></button>`).join('')}</div>`:'<div class="empty">Nenhum livro aqui ainda.</div>'}</section>`};
+ const res=lres?(lres.items===null?'<p class="m">Buscando…</p>':lres.erro?`<p class="note">${esc(lres.erro)}</p>`:lres.items.length?lres.items.map((r,i)=>`<div class="row"><span class="two" style="min-width:0">${capaH(r)}<span style="min-width:0"><strong style="font-weight:600">${esc(r.titulo)}</strong><div class="m">${esc(r.autor)}</div></span></span><button class="ic" onclick="addLivro(${i})">Adicionar</button></div>`).join(''):'<p class="m">Nada encontrado. Tente outro termo ou adicione sem capa.</p>'):'';
+ return `<div class="page-head"><div><h2>Livros</h2><p class="sub-lead">Suas leituras, com capa, anotações e revisão opcional.</p></div></div>
+ <section><h3>Adicionar livro</h3><div class="add col" style="margin-top:0"><input id="lq" value="${esc(lq)}" placeholder="Título ou autor" onkeydown="if(event.key==='Enter')buscarCapa()"><select onchange="lt=this.value"><option value="lit" ${lt==='lit'?'selected':''}>Literatura</option><option value="tec" ${lt==='tec'?'selected':''}>Técnico / estudo</option></select><div class="two"><button style="flex:1" onclick="buscarCapa()">Buscar capa</button><button class="g" style="flex:1" onclick="addLivro(-1)">Adicionar sem capa</button></div></div>${res}</section>
+ ${grp('lit','Literatura')}${grp('tec','Técnicos e de estudo')}`;
+}
+function vLivro(l){
+ const n=ed&&ed.id?l.notas.find(x=>x.id===ed.id):null,v=ed&&(ed.draft||{t:n?n.t:'',h:n?n.html:'',r:n?n.rev:false});
+ const editor=ed?`<section style="border-color:var(--ac)"><h3>${ed.id?'Editar nota':'Nova nota'}</h3><input id="nt" value="${esc(v.t||'')}" placeholder="Título da nota (ex.: Capítulo 3)"><div class="tb">${tb('bold','','<b>Negrito</b>')}${tb('italic','','<i>Itálico</i>')}${tb('underline','','<u>Sublinhado</u>')}${tb('formatBlock','<h2>','Título')}${tb('formatBlock','<blockquote>','Citação')}${tb('insertUnorderedList','','• Lista')}${tb('insertOrderedList','','1. Lista')}${tb('formatBlock','<p>','Texto')}${tb('removeFormat','','Limpar')}</div><div id="ne" class="ne rt" contenteditable="true">${limpa(v.h)}</div><div class="row" style="border:0"><label class="chk-lbl"><input type="checkbox" id="nr" ${v.r?'checked':''}><span>Incluir esta nota na revisão espaçada</span></label></div><div class="two"><button style="flex:1" onclick="salvaNota()">Salvar nota</button><button class="g" style="flex:1" onclick="cancelaNota()">Cancelar</button></div></section>`
+ :`<button onclick="novaNota()">+ Nova nota</button>`;
+ return `<div class="page-head"><div><button class="ic" onclick="voltarLivros()">‹ Livros</button></div></div>
+ <section><div class="lh">${capaH(l)}<div style="min-width:0;flex:1"><h2 style="font-size:20px">${esc(l.titulo)}</h2><p class="m" style="margin:2px 0 10px">${esc(l.autor||'Autor não informado')} · ${l.tipo==='lit'?'Literatura':'Técnico / estudo'}</p><div class="two"><select onchange="setStatus(this.value)" style="width:auto">${Object.entries(LST).map(([k,x])=>`<option value="${k}" ${l.status===k?'selected':''}>${x}</option>`).join('')}</select>${delBtn('l',l.id)}</div></div></div></section>
+ ${editor}
+ ${l.notas.map(n=>`<section><details><summary><span><strong style="font-weight:600">${esc(n.t||'Sem título')}</strong> <span class="m">${fmt(n.data)}</span></span>${n.rev?'<span class="tag">em revisão</span>':''}</summary><div class="rt" style="margin:10px 0">${limpa(n.html)}</div><div class="two"><button class="ic" onclick="editaNota('${n.id}')">Editar</button><button class="ic" onclick="togRev('${n.id}')">${n.rev?'Tirar da revisão':'Incluir na revisão'}</button>${delBtn('n',n.id)}</div></details></section>`).join('')||(ed?'':'<div class="empty" style="margin-top:12px">Nenhuma nota ainda para este livro.</div>')}`;
+}
 const rtitle=r=>r.mid?nome(r.mid):r.titulo;
 function rtipo(){const a=$('#rt').value==='aula',rm=$('#rm');if(rm)rm.hidden=!a;$('#rnm').hidden=!a;$('#rn').hidden=a}
 function openDiario(id){tab='mat';mid=id;conf=null;render()}
@@ -690,7 +774,7 @@ function vMat(){
 function vRev(due){
  const l=due.slice(0,5);
  return `<div class="page-head"><div><h2>Revisões</h2><p class="sub-lead">Repetição espaçada em ciclos de 1, 3, 7, 14 e 30 dias (até 5 por vez).</p></div></div>`
- +(l.length?l.map(e=>`<section><h3><span>${esc(nome(e.mid))}</span><span class="two" style="text-transform:none"><span class="t">${fmt(e.data)}</span>${srsDots(e.done)}</span></h3><p style="margin:0 0 14px;font-size:15px;line-height:1.6">${esc(e.texto).replace(/\n/g,'<br>')}</p><button onclick="revisei('${e.id}')">✓ Marcar como revisado</button></section>`).join('')+(due.length>5?`<p class="m" style="text-align:center">+${due.length-5} revisões na fila; entram conforme você conclui estas.</p>`:''):'<section><div class="empty">Tudo em dia! Registre o que estudou no diário e as revisões aparecerão aqui no momento certo.</div></section>');
+ +(l.length?l.map(e=>`<section><h3><span>${e.livro?'📖 '+esc(e.livro)+(e.titulo?' · '+esc(e.titulo):''):esc(nome(e.mid))}</span><span class="two" style="text-transform:none"><span class="t">${fmt(e.data)}</span>${srsDots(e.done)}</span></h3>${e.livro?`<div class="rt" style="margin:0 0 14px">${limpa(e.html)}</div>`:`<p style="margin:0 0 14px;font-size:15px;line-height:1.6">${esc(e.texto).replace(/\n/g,'<br>')}</p>`}<button onclick="revisei('${e.id}')">✓ Marcar como revisado</button></section>`).join('')+(due.length>5?`<p class="m" style="text-align:center">+${due.length-5} revisões na fila; entram conforme você conclui estas.</p>`:''):'<section><div class="empty">Tudo em dia! Registre o que estudou no diário e as revisões aparecerão aqui no momento certo.</div></section>');
 }
 
 function vAna(){
@@ -710,9 +794,10 @@ function vAna(){
 }
 
 function render(){
+ if(ed&&$('#ne'))ed.draft={t:$('#nt').value,h:$('#ne').innerHTML,r:$('#nr').checked};
  aplicar();stat();const due=dueList();
  $('#nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${ICONS[k]||''}<span>${l}</span>${k==='rev'&&due.length?`<b>${due.length}</b>`:''}</button>`).join('');
- $('#v').innerHTML=bannerNuvem()+({hoje:vHoje,cal:vCal,rotina:vRot,mat:vMat,rev:vRev,ana:vAna,cfg:vCfg})[tab](due);
+ $('#v').innerHTML=bannerNuvem()+({hoje:vHoje,cal:vCal,rotina:vRot,mat:vMat,liv:vLiv,rev:vRev,ana:vAna,cfg:vCfg})[tab](due);
 }
 render();
 </script>
